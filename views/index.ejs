@@ -1,0 +1,28 @@
+<!-- views/index.ejs -->
+<!-- include('partials/navbar') -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <main>
+        <h1>Browse by Type</h1>
+        <button><a href="/type">Add New Type</a></button>
+        <ul>
+            <% types.forEach(type => { %>
+                <li>
+                    <a href=<%= '/type/' + type.type %>>
+                        <img src=<%= type.image_url ? type.image_url : '/' %> alt="" />
+                        <%= type.type %>
+                    </a>
+                    <a href=<%= '/type/edit/' + type.type %>>
+                        Edit
+                    </a>
+                </li>
+            <% }); %>
+        </ul>
+    </main>
+</body>
+</html>

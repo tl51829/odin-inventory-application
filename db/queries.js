@@ -6,8 +6,13 @@ async function getAllTypes() {
     return rows;
 }
 
-async function updateType(type, { image_url }) {
-    await pool.query("UPDATE types SET image_url = $1 WHERE type = $2", [image_url, type]);
+async function getType(type) {
+    const { rows } = await pool.query("SELECT * FROM types WHERE type = $1", [type]);
+    return rows[0];
+}
+
+async function updateType(type, { imageUrl }) {
+    await pool.query("UPDATE types SET image_url = $1 WHERE type = $2", [imageUrl, type]);
 }
 
 async function getPokemonsWithType(type) {
@@ -25,7 +30,7 @@ async function deleteType({ type }) {
 
 async function getPokemon(id) {
     const { rows } = await pool.query("SELECT * FROM pokemons WHERE id = $1", [id]);
-    return rows;
+    return rows[0];
 }
 
 async function updatePokemon(id, { pokemon, type, quantity, imageUrl }) {
@@ -42,6 +47,7 @@ async function deletePokemon({ id }) {
 
 module.exports = {
     getAllTypes,
+    getType,
     updateType,
     getPokemonsWithType,
     insertNewType,

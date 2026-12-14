@@ -1,0 +1,21 @@
+<!-- views/insertTypeForm.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Type</title>
+</head>
+<body>
+    <main>
+        <h1>Add New Type</h1>
+        <form action="/type" method="POST">
+            <label for="type">Type</label>
+            <input type="text" id="type" name="type" required />
+            <label for="imageUrl">Image URL</label>
+            <input type="text" id="imageUrl" name="imageUrl" />
+            <button type="submit">Submit</button>
+        </form>
+    </main>
+</body>
+</html>

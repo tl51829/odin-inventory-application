@@ -1,0 +1,19 @@
+<!-- views/editTypeForm.ejs -->
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit <%= type.type %> Type</title>
+ </head>
+ <body>
+    <main>
+        <h1>Edit Type <%= type.type %></h1>
+        <form action=<%= '/type/edit/' + type.type %> method="POST">
+            <label for="imageUrl">Image URL</label>
+            <input type="text" id="imageUrl" name="imageUrl" value=<%= type.image_url %> />
+            <button type="submit">Submit</button>
+        </form>
+    </main>
+ </body>
+ </html>

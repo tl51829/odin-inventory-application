@@ -1,19 +1,36 @@
 // controllers/typeController.js
 const db = require("../db/queries");
 
-function showPokemonsGet(req, res) {
-    console.log("Show all pokemon");
+async function showEditTypeFormGet(req, res) {
+    const typeName = req.params.id;
+    const type = await db.getType(typeName);
+    res.render("editTypeForm", { type });
+}
+
+async function editTypePost(req, res) {
+    const type = req.params.id;
+    await db.updateType(type, req.body);
+    res.redirect("/");
+}
+
+async function showPokemonsGet(req, res) {
+    const type = req.params.id;
+    const pokemons = await db.getPokemonsWithType(type);
+    res.render("pokemons", { type, pokemons });
 }
 
 function showNewTypeFormGet(req, res) {
-    console.log("Show add new type form");
+    res.render("insertTypeForm");
 }
 
-function addNewTypePost(req, res) {
-    console.log("Add new type");
+async function addNewTypePost(req, res) {
+    await db.insertNewType(req.body);
+    res.redirect("/");
 }
 
 module.exports = {
+    showEditTypeFormGet,
+    editTypePost,
     showPokemonsGet,
     showNewTypeFormGet,
     addNewTypePost

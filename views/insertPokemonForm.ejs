@@ -1,0 +1,29 @@
+<!-- views/insertPokemonForm.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Pokemon</title>
+</head>
+<body>
+    <main>
+        <h1>Add New Pokemon</h1>
+        <form action="/pokemon" method="POST">
+            <label for="pokemon">Pokemon</label>
+            <input type="text" id="pokemon" name="pokemon" required />
+            <label for="type">Type</label>
+            <select id="type" name="type" required>
+                <% types.forEach(type => { %>
+                    <option value=<%= type.type %> <%= type.type === currentType ? 'selected' : '' %>><%= type.type %></option>
+                <% }) %>
+            </select>
+            <label for="imageUrl">Image URL</label>
+            <input type="text" id="imageUrl" name="imageUrl" />
+            <label for="quantity">Quantity</label>
+            <input type="number" min="1" id="quantity" name="quantity" required />
+            <button type="submit">Submit</button>
+        </form>
+    </main>
+</body>
+</html>

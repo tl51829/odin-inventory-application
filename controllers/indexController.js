@@ -1,8 +1,9 @@
 // controllers/indexController.js
 const db = require("../db/queries");
 
-function showTypesGet(req, res) {
-    console.log("Show all types");
+async function showTypesGet(req, res) {
+    const types = await db.getAllTypes();
+    res.render("index", { types });
 }
 
 module.exports = {

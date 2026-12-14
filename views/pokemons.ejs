@@ -1,0 +1,28 @@
+<!-- partials/pokemons.ejs -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= type %> Pokemon</title>
+</head>
+<body>
+    <main>
+        <h1><%= type %> Pokemon</h1>
+        <button><a href=<%= "/pokemon?type=" + type %>>Add New <%= type %> Pokemon</a></button>
+        <ul>
+            <% pokemons.forEach(pokemon => { %>
+                <li>
+                    <a href=<%= '/pokemon/' + pokemon.id %>>
+                        <img src=<%= pokemon.image_url ? pokemon.image_url : '/' %> alt="" />
+                        <%= `${pokemon.pokemon} (x${pokemon.quantity})` %>
+                    </a>
+                    <a href=<%= '/pokemon/' + pokemon.id %>>
+                        Edit
+                    </a>
+                </li>
+            <% }) %>
+        </ul>
+    </main>
+</body>
+</html>
