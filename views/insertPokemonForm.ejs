@@ -7,6 +7,7 @@
     <title>Add New Pokemon</title>
 </head>
 <body>
+    <%- include("partials/navbar.ejs") %>
     <main>
         <h1>Add New Pokemon</h1>
         <form action="/pokemon" method="POST">
@@ -24,6 +25,7 @@
             <input type="number" min="1" id="quantity" name="quantity" required />
             <button type="submit">Submit</button>
         </form>
+        <%- include("partials/errors.ejs") %>
         <button onclick="window.history.back()">Back</button>
     </main>
 </body>

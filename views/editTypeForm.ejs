@@ -7,6 +7,7 @@
     <title>Edit <%= type.type %> Type</title>
  </head>
  <body>
+    <%- include("partials/navbar.ejs") %>
     <main>
         <h1>Edit Type <%= type.type %></h1>
         <form action=<%= '/type/edit/' + type.type %> method="POST">
@@ -14,6 +15,7 @@
             <input type="text" id="imageUrl" name="imageUrl" value=<%= type.image_url %> />
             <button type="submit">Submit</button>
         </form>
+        <%- include("partials/errors.ejs") %>
         <button onclick="window.history.back()">Back</button>
     </main>
  </body>

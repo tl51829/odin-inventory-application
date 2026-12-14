@@ -7,6 +7,7 @@
     <title>Add New Type</title>
 </head>
 <body>
+    <%- include("partials/navbar.ejs") %>
     <main>
         <h1>Add New Type</h1>
         <form action="/type" method="POST">
@@ -16,6 +17,7 @@
             <input type="text" id="imageUrl" name="imageUrl" />
             <button type="submit">Submit</button>
         </form>
+        <%- include("partials/errors.ejs") %>
         <button><a href="/">Back</a></button>
     </main>
 </body>
