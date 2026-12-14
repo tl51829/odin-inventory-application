@@ -20,6 +20,9 @@
                     <a href=<%= '/type/edit/' + type.type %>>
                         Edit
                     </a>
+                    <form action=<%= "/type/delete/" + type.type %> method="POST">
+                        <button type="submit">Delete</button>
+                    </form>
                 </li>
             <% }); %>
         </ul>

@@ -8,6 +8,7 @@
 </head>
 <body>
     <main>
+        <h1>Edit <%= pokemon.pokemon %></h1>
         <form action=<%= '/pokemon/' + pokemon.id %> method="POST">
             <label for="pokemon">Pokemon</label>
             <input type="text" id="pokemon" name="pokemon" value=<%= pokemon.pokemon %> required />
@@ -23,6 +24,7 @@
             <input type="number" min="1" id="quantity" name="quantity" value=<%= pokemon.quantity %> required />
             <button type="submit">Submit</button>
         </form>
+        <button onclick="window.history.back()">Back</button>
     </main>
 </body>
 </html>

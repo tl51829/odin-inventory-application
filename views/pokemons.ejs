@@ -20,9 +20,13 @@
                     <a href=<%= '/pokemon/' + pokemon.id %>>
                         Edit
                     </a>
+                    <form method="POST" action=<%= '/pokemon/delete/' + pokemon.id %>>
+                        <button type="submit">Delete</button>
+                    </form>
                 </li>
             <% }) %>
         </ul>
+        <button><a href="/">Back</a></button>
     </main>
 </body>
 </html>

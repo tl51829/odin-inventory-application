@@ -23,9 +23,15 @@ async function addNewPokemonPost(req, res) {
     res.redirect(`/type/${req.body.type}`);
 }
 
+async function deletePokemonPost(req, res) {
+    await db.deletePokemon(req.params.id);
+    res.redirect("/");
+}
+
 module.exports = {
     showEditPokemonFormGet,
     editPokemonPost,
     showNewPokemonFormGet,
-    addNewPokemonPost
+    addNewPokemonPost,
+    deletePokemonPost
 };

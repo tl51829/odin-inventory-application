@@ -5,6 +5,7 @@ const typeRouter = Router();
 
 typeRouter.get("/edit/:id", typeController.showEditTypeFormGet);
 typeRouter.post("/edit/:id", typeController.editTypePost);
+typeRouter.post("/delete/:id", typeController.deleteTypePost);
 typeRouter.get("/:id", typeController.showPokemonsGet);
 typeRouter.get("/", typeController.showNewTypeFormGet);
 typeRouter.post("/", typeController.addNewTypePost);

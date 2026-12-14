@@ -28,10 +28,16 @@ async function addNewTypePost(req, res) {
     res.redirect("/");
 }
 
+async function deleteTypePost(req, res) {
+    await db.deleteType(req.params.id);
+    res.redirect("/");
+}
+
 module.exports = {
     showEditTypeFormGet,
     editTypePost,
     showPokemonsGet,
     showNewTypeFormGet,
-    addNewTypePost
+    addNewTypePost,
+    deleteTypePost
 };

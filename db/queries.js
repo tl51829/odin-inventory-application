@@ -24,7 +24,7 @@ async function insertNewType({ type, imageUrl }) {
     await pool.query("INSERT INTO types (type, image_url) VALUES ($1, $2)", [type, imageUrl]);
 }
 
-async function deleteType({ type }) {
+async function deleteType(type) {
     await pool.query("DELETE FROM types WHERE type = $1", [type]);
 }
 
@@ -41,7 +41,7 @@ async function insertNewPokemon({ pokemon, type, quantity, imageUrl }) {
     await pool.query("INSERT INTO pokemons (pokemon, type, quantity, image_url) VALUES ($1, $2, $3, $4)", [pokemon, type, quantity, imageUrl]);
 }
 
-async function deletePokemon({ id }) {
+async function deletePokemon(id) {
     await pool.query("DELETE FROM pokemons WHERE id = $1", [id]);
 }
 
