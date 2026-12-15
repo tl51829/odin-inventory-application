@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/styles.css" />
     <title><%= type %> Pokemon</title>
 </head>
 <body>
@@ -16,11 +17,11 @@
                 <li>
                     <a href=<%= '/pokemon/' + pokemon.id %>>
                         <img src=<%= pokemon.image_url ? pokemon.image_url : '/' %> alt="" />
-                        <%= `${pokemon.pokemon} (x${pokemon.quantity})` %>
                     </a>
-                    <a href=<%= '/pokemon/' + pokemon.id %>>
-                        Edit
-                    </a>
+                    <a href=<%= '/pokemon/' + pokemon.id %>><span><%= `${pokemon.pokemon} (x${pokemon.quantity})` %></span></a>
+                    <button>
+                        <a href=<%= '/pokemon/' + pokemon.id %>>Edit</a>
+                    </button>
                     <form method="POST" action=<%= '/pokemon/delete/' + pokemon.id %>>
                         <button type="submit">Delete</button>
                     </form>

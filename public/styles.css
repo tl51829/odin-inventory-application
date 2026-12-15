@@ -1,0 +1,129 @@
+/* public/styles.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+
+    --primary-color: #ffde00;
+    --secondary-color: #ff0000;
+    --tertiary-color: #b3a125;
+    --accent-color: #3b4cca;
+
+    --default-text-color: #222222;
+    --light-text-color: #F6F6F6;
+    --light-text-color-focused: #E0E0E0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* navbar */
+.navbar {
+    text-align: center;
+
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    text-shadow: 
+        -1.5px -1.5px 0 var(--accent-color),  
+        1.5px -1.5px 0 var(--accent-color),
+        -1.5px  1.5px 0 var(--accent-color),
+        1.5px  1.5px 0 var(--accent-color);
+    font-size: 1.5rem;
+    font-weight: bold;
+
+    padding: 12px;
+}
+
+/* main */
+main {
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 25px;
+
+    background-color: var(--primary-color);
+
+    padding: 36px 12px;
+}
+
+main h1 {
+    color: var(--default-text-color);
+}
+
+img {
+    max-width: 70px;
+}
+
+/* forms */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    background-color: var(--tertiary-color);
+
+    padding: 12px;
+}
+
+form label {
+    font-weight: bold;
+}
+
+#imageUrl {
+    width: 280px;
+}
+
+/* lists */
+ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    list-style-type: none;
+}
+
+li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    background-color: var(--tertiary-color);
+
+    padding: 12px;
+}
+
+li form {
+    padding: 0;
+    display: inline;
+}
+
+/* buttons */ 
+button {
+    border: none;
+    background-color: var(--accent-color);
+    color: var(--light-text-color);
+    font-weight: 600;
+    padding: 3px;
+}
+
+button:hover {
+    color: var(--light-text-color-focused);
+}
+
+a,
+a:link,
+a:visited {
+  text-decoration: none;
+  color: var(--light-text-color);
+}
+
+a:hover,
+a:active {
+  text-decoration: none;
+  color: var(--light-text-color-focused);
+}
